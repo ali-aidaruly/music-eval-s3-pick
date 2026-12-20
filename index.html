@@ -24,6 +24,7 @@ h2{font-size:16px;margin:28px 0 10px;color:var(--mut);text-transform:uppercase;l
 .orig{margin:4px 0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--mut);text-decoration:line-through}
 .ru{font-size:13.5px;color:#c3c9d6;border-left:2px solid var(--line);padding-left:10px}
 .ru i{color:var(--ed);font-style:normal;font-size:12.5px}
+.rud{margin-top:8px}.rud summary{cursor:pointer;color:var(--acc);font-size:13px;font-weight:600;user-select:none}.rud .ru{margin-top:6px}
 textarea{width:100%;min-height:110px;margin:8px 0 6px;background:#0f1218;color:var(--txt);border:1px solid var(--acc);border-radius:8px;padding:10px;font:13.5px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .dec{display:flex;gap:8px;margin-top:12px}
@@ -40,7 +41,7 @@ button.g{background:transparent;color:var(--mut);border:1px solid var(--line);bo
 </style></head><body><div class="wrap">
 <h1>Music evals, сессия 3: какие промпты берём?</h1>
 <p class="lead">30 кандидатов: 20 с вокалом, 10 инструментальных. У каждого нажми <b>«✓ Берём»</b> или <b>«✕ Не берём»</b> (повторное нажатие снимает выбор). Чтобы поправить текст, нажми «Edit», измени и нажми «Save». В конце нажми «Скопировать ссылку с выбором» и пришли ссылку в чат: в ней будут решения и правки.</p>
-<div class="note"><b>Про перевод.</b> Русский текст под каждым промптом только для удобства чтения. В генерацию идёт <b>английский</b> промпт (блок EN). Правишь тоже английский.</div>
+<div class="note"><b>Про перевод.</b> Русский перевод спрятан под «Перевод на русский» у каждого промпта, он только для удобства чтения. В генерацию идёт <b>английский</b> промпт (блок EN). Правишь тоже английский.</div>
 <div id="view"></div><div id="list"></div></div>
 <div class="bar"><div class="in"><span class="cnt" id="cnt"></span><span class="sel" id="sel"></span>
 <button class="g" id="clr">Сбросить всё</button><button class="b" id="copy">Скопировать ссылку с выбором</button></div></div>
@@ -78,8 +79,8 @@ function render(it,card){card.innerHTML='';const v=V[it.id];card.className='card
  card.appendChild(el('div','lab','EN, ИДЁТ В ГЕНЕРАЦИЮ'));
  card.appendChild(el('div','pr',txt(it)));
  if(E[it.id]!=null)card.appendChild(el('div','orig',it.prompt));
- card.appendChild(el('div','lab','RU, ТОЛЬКО ДЛЯ УДОБСТВА'));
- const ru=el('div','ru',it.ru);if(E[it.id]!=null){ru.appendChild(document.createElement('br'));ru.appendChild(el('i',null,'Перевод к исходному тексту: правка не переведена.'))}card.appendChild(ru);
+ const det=el('details','rud');det.appendChild(el('summary',null,'Перевод на русский (только для удобства, в генерацию идёт EN)'));
+ const ru=el('div','ru',it.ru);if(E[it.id]!=null){ru.appendChild(document.createElement('br'));ru.appendChild(el('i',null,'Перевод к исходному тексту: правка не переведена.'))}det.appendChild(ru);card.appendChild(det);
  if(it.tests)card.appendChild(el('div','ts','Проверяет: '+it.tests));
  const dec=el('div','dec');
  const y=el('button','y'+(v==='yes'?' act':''),'✓ Берём');y.onclick=()=>setV(it,card,'yes');
